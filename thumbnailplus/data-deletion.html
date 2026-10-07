@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account & Data - ThumbnailPlus</title>
+    <meta name="description" content="How to delete your ThumbnailPlus account and all associated data, in-app or by email.">
+    <link rel="icon" type="image/png" href="assets/app_icon.png">
+    <style>
+        :root {
+            --bg-color: #08070f;
+            --card-bg: #0f0d1c;
+            --text-color: #b9b1d6;
+            --heading-color: #f1eeff;
+            --primary: #9d5cff;
+            --danger: #f87171;
+            --border-color: rgba(124, 58, 237, 0.28);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(124,58,237,0.12), transparent);
+            color: var(--text-color);
+            line-height: 1.7;
+            margin: 0;
+            padding: 32px 16px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        h1 { color: var(--primary); font-size: 32px; margin-top: 0; letter-spacing: -0.5px; }
+        h2 {
+            color: var(--heading-color);
+            font-size: 20px;
+            margin-top: 32px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        p, li { font-size: 15px; }
+        ol, ul { padding-left: 20px; }
+        .meta { color: #8b83a8; font-size: 13px; margin-bottom: 24px; }
+
+        .step-box {
+            background: rgba(124, 58, 237, 0.07);
+            border-left: 4px solid var(--primary);
+            padding: 16px 20px;
+            margin: 16px 0;
+            border-radius: 0 8px 8px 0;
+            color: var(--heading-color);
+        }
+
+        .danger-box {
+            background: rgba(248, 113, 113, 0.07);
+            border-left: 4px solid var(--danger);
+            padding: 14px 18px;
+            margin: 16px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        @media (max-width: 640px) { .container { padding: 28px 22px; } }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div style="margin-bottom: 20px;">
+            <a href="./" style="text-decoration:none; font-weight:600; font-size:14px;">&larr; Back to ThumbnailPlus</a>
+        </div>
+        <h1>Delete Account &amp; Data</h1>
+        <div class="meta">Last updated: February 19, 2026 • Required account-deletion URL for ThumbnailPlus (web + Android app com.fantrow.thumbnailplus)</div>
+
+        <p>This page explains how to permanently delete your ThumbnailPlus account and associated data — inside the app, or by email if you've lost access.</p>
+
+        <h2>Method 1: Delete inside the app (fastest)</h2>
+        <div class="step-box">
+            <ol>
+                <li>Open <strong>ThumbnailPlus</strong> (<a href="https://thumbnailplus.com">web app</a> or Android app) and sign in.</li>
+                <li>Go to the <strong>Settings</strong> tab.</li>
+                <li>Tap <strong>Edit Profile</strong>.</li>
+                <li>Scroll to the bottom and tap <strong>Delete Account &amp; Data</strong> (shown in red).</li>
+                <li>Confirm by tapping <strong>Delete Permanently</strong> in the confirmation dialog.</li>
+            </ol>
+        </div>
+        <p><strong>What gets deleted:</strong> your saved thumbnails and grading/comparison history (Firestore records under your user ID), your user profile document, and your Firebase Authentication account — after which you're signed out.</p>
+        <div class="danger-box"><strong>Heads up:</strong> for security, Firebase may ask you to <strong>sign in again</strong> before deletion ("requires recent login"). If deletion fails, re-login and retry. Individual gallery thumbnails can also be deleted one-by-one from your gallery at any time.</div>
+
+        <h2>Method 2: Request by email</h2>
+        <p>If you've uninstalled the app or can't sign in, email from your <strong>registered email address</strong> to:</p>
+        <p><strong>Email:</strong> <a href="mailto:lakhtech20@gmail.com">lakhtech20@gmail.com</a><br>
+            <strong>Subject:</strong> ThumbnailPlus Account &amp; Data Deletion Request<br>
+            <strong>Include:</strong> the email address you signed up with (and, if possible, your display name).</p>
+        <p>We'll verify ownership to prevent malicious deletions, then delete your account records <strong>within 30 days</strong>. Don't send passwords, tokens, or payment credentials.</p>
+
+        <h2>What is retained (and why)</h2>
+        <ul>
+            <li><strong>Payment records:</strong> Razorpay transaction IDs/order confirmations are kept as required by tax and accounting law — card/bank details were never stored by us.</li>
+            <li><strong>Server logs:</strong> up to 90 days for security/performance monitoring.</li>
+            <li><strong>AI providers:</strong> Google Gemini / OpenAI process generation/grading inputs under their own retention policies; check their terms.</li>
+            <li><strong>Copies you shared:</strong> thumbnails or scorecards you downloaded or posted to other apps aren't deleted by us.</li>
+        </ul>
+
+        <h2>Questions?</h2>
+        <p>Contact <a href="mailto:lakhtech20@gmail.com">lakhtech20@gmail.com</a> • Related: <a href="privacy.html">Privacy Policy</a> • <a href="terms.html">Terms</a> • <a href="refund.html">Refund Policy</a></p>
+    </div>
+</body>
+
+</html>
