@@ -839,9 +839,73 @@
                     <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>Running...
                 </span>
             </div>
+
+            <!-- PREVAIL — PRE-LAUNCH CARD -->
+            <div
+                class="reveal reveal-delay-1 bg-panel-dark rounded-xl border border-border-dark p-1 relative overflow-hidden group hover:border-primary/50 transition-colors duration-300 hover-lift mb-5">
+                <div
+                    class="absolute -right-12 top-8 rotate-45 z-20 bg-primary text-background-dark font-bold text-[10px] py-1 px-12 shadow-lg tracking-widest pointer-events-none border-y-2 border-background-dark border-dashed hidden sm:block">
+                    PRE_LAUNCH</div>
+                <div class="flex flex-col md:flex-row gap-6 p-4 sm:p-6">
+                    <div
+                        class="w-full md:w-1/2 lg:w-2/5 aspect-video rounded-lg overflow-hidden relative border border-border-dark">
+                        <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                            style="background-image: url('prevail/assets/feature_graphic.jpg');">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-background-dark to-transparent opacity-60">
+                        </div>
+                        <div class="absolute bottom-3 left-3 flex gap-2">
+                            <span
+                                class="px-2 py-1 bg-background-dark/80 backdrop-blur text-[10px] text-primary border border-primary/30 rounded uppercase font-bold">Private
+                                Beta</span>
+                            <span
+                                class="px-2 py-1 bg-background-dark/80 backdrop-blur text-[10px] text-white border border-border-dark rounded uppercase font-bold">FLUTTER</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="mb-4">
+                            <h4 class="text-2xl font-bold text-white mb-2 group-hover:text-primary transition-colors">
+                                Prevail: AI Workout &amp; Diet Plan</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed max-w-xl">A personal AI coach that builds
+                                your 8–16 week workout and diet plan, scans meals for macros, tracks every rep and
+                                adapts as you get stronger.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span
+                                class="tech-tag px-2 py-1 text-[10px] font-mono text-slate-400 bg-background-dark border border-border-dark rounded uppercase">Flutter</span>
+                            <span
+                                class="tech-tag px-2 py-1 text-[10px] font-mono text-slate-400 bg-background-dark border border-border-dark rounded uppercase">Supabase</span>
+                            <span
+                                class="tech-tag px-2 py-1 text-[10px] font-mono text-slate-400 bg-background-dark border border-border-dark rounded uppercase">Google
+                                Gemini</span>
+                            <span
+                                class="tech-tag px-2 py-1 text-[10px] font-mono text-slate-400 bg-background-dark border border-border-dark rounded uppercase">Razorpay</span>
+                        </div>
+                        <div class="mb-6 flex items-center gap-2 text-xs font-mono text-slate-500">
+                            <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                            <span>Android &amp; iOS · early access opening soon</span>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="/prevail"
+                                class="flex items-center gap-2 px-4 py-2 bg-primary/10 hover:bg-primary hover:text-background-dark border border-primary/50 text-primary rounded text-xs font-bold uppercase tracking-wider transition-all hover-lift">
+                                <span class="material-symbols-outlined text-sm">public</span>Landing_Page
+                            </a>
+                            <a href="mailto:lakhtech20@gmail.com?subject=Prevail%20early%20access%20request&body=Hi%20Prevail%20team%2C%0A%0APlease%20add%20me%20to%20the%20early%20access%20list.%0A%0AThanks!"
+                                class="flex items-center gap-2 px-4 py-2 bg-amber-400/10 hover:bg-amber-400 hover:text-background-dark border border-amber-400/40 text-amber-300 rounded text-xs font-bold uppercase tracking-wider transition-all hover-lift">
+                                <span class="material-symbols-outlined text-sm">bolt</span>Early_Access
+                            </a>
+                            <button onclick="openModal('prevail')"
+                                class="flex items-center gap-2 px-4 py-2 bg-transparent hover:bg-white/5 border border-border-dark text-slate-300 rounded text-xs font-bold uppercase tracking-wider transition-all hover-lift">
+                                <span class="material-symbols-outlined text-sm">info</span>Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- ACTIVE PROCESS CARD -->
             <div
-                class="reveal reveal-delay-1 bg-panel-dark rounded-xl border border-border-dark p-1 relative overflow-hidden group hover:border-primary/50 transition-colors duration-300 hover-lift">
+                class="reveal reveal-delay-2 bg-panel-dark rounded-xl border border-border-dark p-1 relative overflow-hidden group hover:border-primary/50 transition-colors duration-300 hover-lift">
                 <div
                     class="absolute -right-12 top-8 rotate-45 z-20 bg-primary text-background-dark font-bold text-[10px] py-1 px-12 shadow-lg tracking-widest pointer-events-none border-y-2 border-background-dark border-dashed hidden sm:block">
                     WORK_IN_PROGRESS</div>
@@ -1636,12 +1700,23 @@
                 liveUrl: 'https://thumbnailplus.com',
                 landingUrl: '/thumbnailplus'
             },
+            'prevail': {
+                slug: 'prevail-ai-fitness', icon: 'fitness_center',
+                title: 'Prevail', version: 'v0.9.0', status: 'PRE-LAUNCH', statusGreen: false,
+                subtitle: 'AI workout & diet plans built around your body, schedule and food',
+                about: 'Prevail turns a quick onboarding quiz into a structured 8–16 week workout split and a daily diet plan with calorie and macro targets, then keeps the whole journey in sync. Track every set with 350+ exercise demos, scan meals for AI calorie and macro estimates, follow progress, and ask an AI coach that knows your active plan, recent logs and goals.',
+                features: ['13-step quiz builds a personalized 8–16 week plan', '350+ exercise demos across 12 training styles', 'AI meal-photo calorie & macro estimation', 'Plan-aware AI coach for swaps and questions', 'Workout, nutrition, water & body progress tracking', 'Google Health Connect + Apple Health sync and widgets'],
+                stack: [{ name: 'Flutter', color: '#3b82f6' }, { name: 'Supabase', color: '#34d399' }, { name: 'Google Gemini', color: '#a855f7' }, { name: 'Razorpay', color: '#60a5fa' }],
+                stars: 'Private Beta', downloads: 'Early Access',
+                liveUrl: '',
+                landingUrl: '/prevail'
+            },
             'howilook': {
                 slug: 'howilook-ai-face-rating', icon: 'face',
                 title: 'Howilook: AI Face Rating', version: 'v1.0.0', status: 'BETA', statusGreen: false,
-                subtitle: 'AI face & outfit feedback. Explore cosmetic style scores and grooming tips',
-                about: 'Explore your look with Howilook, an AI-powered face and outfit feedback app for Android. Take a photo or choose one with the system picker to receive cosmetic style feedback on grooming and presentation, plus outfit advice focused on clothing fit, color coordination, and styling suggestions.',
-                features: ['Cosmetic face presentation & grooming analysis', 'Outfit coordination & fit analysis', 'Tailored style suggestions by occasion', 'Account scan history & progress timeline', 'Brutal Mode for unfiltered feedback', 'Shareable score & result cards'],
+                subtitle: 'AI face & outfit feedback. Explore cosmetic style scores, Glow-Up plans & grooming tips',
+                about: 'Explore your look with Howilook, an AI-powered face and outfit feedback app for Android. Capture a Front + Side face scan or choose an outfit photo to receive cosmetic style feedback, Glow-Up routines, Future Glow-Up 10/10 previews, and clothing fit and color advice.',
+                features: ['Front + Side cosmetic face & grooming analysis', 'Daily outfit coordination & fit analysis', 'Glow-Up Plans & AI Future Glow-Up 10/10 images', 'Account scan history & progress timeline', 'Brutal Mode for unfiltered feedback', 'Shareable scorecards & 10% referral perks'],
                 stack: [{ name: 'Flutter', color: '#3b82f6' }, { name: 'Supabase', color: '#34d399' }, { name: 'Vertex AI', color: '#a855f7' }, { name: 'Riverpod', color: '#f59e0b' }],
                 stars: 'Beta', downloads: 'Early Access',
                 liveUrl: 'https://play.google.com/store/apps/details?id=com.fantrow.howilook&hl=en-US&ah=QlmzWm8ijynO5jUC_EQi2LpiBzI',
@@ -1847,9 +1922,10 @@
                 </div> -->
                 <!-- Buttons -->
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                    <a href="${d.liveUrl}" target="blank_" style="display:inline-flex;align-items:center;gap:7px;padding:11px 20px;background:#f2930d;color:#221b10;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;text-decoration:none;font-family:'Space Grotesk',sans-serif;transition:background 0.2s ease;" onmouseover="this.style.background='#fff'" onmouseout="this.style.background='#f2930d'">
+                    ${d.liveUrl ? `
+                    <a href="${d.liveUrl}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:11px 20px;background:#f2930d;color:#221b10;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;text-decoration:none;font-family:'Space Grotesk',sans-serif;transition:background 0.2s ease;" onmouseover="this.style.background='#fff'" onmouseout="this.style.background='#f2930d'">
                         <span class="material-symbols-outlined" style="font-size:15px;">open_in_new</span>VISIT_SITE
-                    </a>
+                    </a>` : ''}
                     ${d.landingUrl ? `
                     <a href="${d.landingUrl}" style="display:inline-flex;align-items:center;gap:7px;padding:11px 20px;background:rgba(230,195,100,0.15);color:#ffdf78;border:1px solid rgba(230,195,100,0.4);border-radius:6px;font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;text-decoration:none;font-family:'Space Grotesk',sans-serif;transition:all 0.2s ease;" onmouseover="this.style.background='rgba(230,195,100,0.3)'" onmouseout="this.style.background='rgba(230,195,100,0.15)'">
                         <span class="material-symbols-outlined" style="font-size:15px;">public</span>LANDING_PAGE

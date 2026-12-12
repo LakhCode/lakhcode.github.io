@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prevail — AI Workout &amp; Diet Plan Built Around You</title>
+    <meta name="description"
+        content="Prevail turns a quick quiz into an AI workout and diet plan built around your body, schedule and the food you actually eat. Track every rep, snap your meals and ask your AI coach — all in one app.">
+    <meta name="keywords"
+        content="Prevail, AI workout plan, AI diet plan, fitness app, meal scanner, macro tracker, AI fitness coach, workout tracker, Health Connect, Apple Health">
+    <meta name="author" content="LakhCode">
+    <meta name="theme-color" content="#050811">
+    <link rel="canonical" href="https://lakhcode.github.io/prevail/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Prevail">
+    <meta property="og:title" content="Prevail — Your body. Your plan. Prevail.">
+    <meta property="og:description"
+        content="AI-built workout and diet plans that adapt to your body, your schedule and the food you actually eat. Track, scan and ask your coach — all in one app.">
+    <meta property="og:url" content="https://lakhcode.github.io/prevail/">
+    <meta property="og:image" content="https://lakhcode.github.io/prevail/assets/feature_graphic.jpg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="500">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Prevail — Your body. Your plan. Prevail.">
+    <meta name="twitter:description"
+        content="AI workout + diet plans, meal scanning, and an AI coach that knows your plan. Launching on Android and iOS.">
+    <meta name="twitter:image" content="https://lakhcode.github.io/prevail/assets/feature_graphic.jpg">
+
+    <link rel="icon" type="image/png" href="assets/app_icon.png">
+    <link rel="apple-touch-icon" href="assets/app_icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    <link rel="stylesheet" href="assets/site.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Prevail",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Android, iOS",
+        "description": "AI workout and diet plans built around your body, schedule and food preferences, with workout tracking, meal scanning, progress analytics and an AI coach.",
+        "url": "https://lakhcode.github.io/prevail/",
+        "image": "https://lakhcode.github.io/prevail/assets/app_icon.png",
+        "author": {
+            "@type": "Organization",
+            "name": "LakhCode",
+            "url": "https://lakhcode.github.io/"
+        },
+        "offers": [
+            { "@type": "Offer", "name": "Weekly Starter", "price": "2.99", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "Monthly", "price": "9.99", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "Annual", "price": "29.99", "priceCurrency": "USD" }
+        ]
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- Ambient background -->
+    <div class="ambient" aria-hidden="true">
+        <div class="aurora aurora-a"></div>
+        <div class="aurora aurora-b"></div>
+        <div class="aurora aurora-c"></div>
+    </div>
+    <div class="grid-lines" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header class="nav" id="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="./" aria-label="Prevail home">
+                <img src="assets/app_icon.png" alt="Prevail app icon">
+                <span class="brand-word">Pre<span>vail</span></span>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="#features">Why Prevail</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#preview">App preview</a>
+                <a href="#pricing">Plans</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a class="btn btn-primary btn-small" href="#early-access">
+                    <span class="material-symbols-outlined">bolt</span>
+                    <span>Early access</span>
+                </a>
+                <button class="nav-burger" id="navBurger" type="button" aria-label="Open navigation"
+                    aria-expanded="false" aria-controls="drawer">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile drawer -->
+    <div class="drawer" id="drawer">
+        <div class="drawer-links">
+            <a class="drawer-link" href="#features">
+                <span class="material-symbols-outlined">auto_awesome</span>
+                <span>Why Prevail</span>
+            </a>
+            <a class="drawer-link" href="#how-it-works">
+                <span class="material-symbols-outlined">route</span>
+                <span>How it works</span>
+            </a>
+            <a class="drawer-link" href="#preview">
+                <span class="material-symbols-outlined">smartphone</span>
+                <span>App preview</span>
+            </a>
+            <a class="drawer-link" href="#pricing">
+                <span class="material-symbols-outlined">workspace_premium</span>
+                <span>Plans &amp; pricing</span>
+            </a>
+            <a class="drawer-link" href="#faq">
+                <span class="material-symbols-outlined">help</span>
+                <span>FAQ</span>
+            </a>
+            <div class="drawer-sub">
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+                <a href="refund.html">Refunds</a>
+                <a href="delete-account.html">Delete account</a>
+                <a href="support.html">Support</a>
+                <a href="/">Portfolio</a>
+            </div>
+        </div>
+        <div class="drawer-cta">
+            <a href="#early-access" class="btn btn-primary btn-block">
+                <span class="material-symbols-outlined">bolt</span>
+                <span>Join early access</span>
+            </a>
+            <p style="margin-top:12px; color:var(--faint); font-size:11.5px; text-align:center;">
+                Android &amp; iOS · launching soon
+            </p>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <div class="kicker">
+                        <span class="dot"></span>
+                        <span>AI workout + diet + coach</span>
+                    </div>
+
+                    <h1>
+                        <span class="line">Your body.</span>
+                        <span class="line">Your plan.</span>
+                        <span class="line grad-text">Prevail.</span>
+                    </h1>
+
+                    <p class="hero-sub">
+                        Prevail builds a workout split and diet plan around <strong>your body, your schedule,
+                            and the food you actually eat</strong> — then adapts as you get stronger.
+                    </p>
+
+                    <form class="waitlist" id="waitlistForm" action="mailto:lakhtech20@gmail.com" method="post"
+                        enctype="text/plain" novalidate>
+                        <label for="waitlistEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Email address</label>
+                        <input id="waitlistEmail" name="email" type="email" autocomplete="email"
+                            placeholder="you@email.com" required>
+                        <button class="btn btn-primary" type="submit">
+                            <span class="material-symbols-outlined">bolt</span>
+                            <span>Join early access</span>
+                        </button>
+                    </form>
+                    <p class="form-note" id="formNote" role="status">
+                        Private beta. Early access invites roll out before public launch — no spam, ever.
+                    </p>
+
+                    <div class="hero-trust">
+                        <span><span class="material-symbols-outlined">fitness_center</span>350+ exercise demos</span>
+                        <span><span class="material-symbols-outlined">tune</span>12 training styles</span>
+                        <span><span class="material-symbols-outlined">favorite</span>Health Connect + Apple Health</span>
+                        <span><span class="material-symbols-outlined">calendar_month</span>8–16 week plans</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual" aria-label="Prevail app preview">
+                    <div class="hero-halo" aria-hidden="true"></div>
+
+                    <div class="phone phone-back">
+                        <img src="assets/phone_01.webp" alt="Prevail home dashboard with workout, steps and water tracking"
+                            width="700" height="1330">
+                    </div>
+
+                    <div class="phone phone-front">
+                        <img src="assets/phone_07.webp" alt="Prevail AI coach chat synced with an active plan"
+                            width="700" height="1344">
+                    </div>
+
+                    <div class="float-chip chip-coach">
+                        <div class="icon-tile">
+                            <span class="material-symbols-outlined">auto_awesome</span>
+                        </div>
+                        <div>
+                            <span class="label">AI coach</span>
+                            <span class="value">Synced with your plan</span>
+                        </div>
+                    </div>
+
+                    <div class="float-chip chip-streak">
+                        <div class="icon-tile">
+                            <span class="material-symbols-outlined">local_fire_department</span>
+                        </div>
+                        <div>
+                            <span class="label">Momentum</span>
+                            <span class="value">14-day streak</span>
+                        </div>
+                    </div>
+
+                    <div class="float-chip chip-scan">
+                        <div class="icon-tile">
+                            <span class="material-symbols-outlined">camera_alt</span>
+                        </div>
+                        <div>
+                            <span class="label">Meal scan</span>
+                            <span class="value">640 kcal · 3 items</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust strip -->
+        <section class="trust-strip" aria-label="Prevail at a glance">
+            <div class="container trust-grid">
+                <div class="trust-item">
+                    <span class="material-symbols-outlined">exercise</span>
+                    <span><b>350+ demo videos</b><small>Every exercise, on screen</small></span>
+                </div>
+                <div class="trust-item">
+                    <span class="material-symbols-outlined">sports_gymnastics</span>
+                    <span><b>12 training styles</b><small>Gym, home or anywhere</small></span>
+                </div>
+                <div class="trust-item">
+                    <span class="material-symbols-outlined">document_scanner</span>
+                    <span><b>2-minute quiz</b><small>Built around your life</small></span>
+                </div>
+                <div class="trust-item">
+                    <span class="material-symbols-outlined">restaurant</span>
+                    <span><b>Meal scanning</b><small>Calories &amp; macros in seconds</small></span>
+                </div>
+                <div class="trust-item">
+                    <span class="material-symbols-outlined">shield</span>
+                    <span><b>Private by design</b><small>Your health data stays yours</small></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="section features" id="features">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div class="kicker violet">
+                        <span class="dot"></span>
+                        <span>One app · your entire transformation</span>
+                    </div>
+                    <h2>Everything you need to <span class="grad-text">actually stick with it.</span></h2>
+                    <p>
+                        Not another PDF plan. Prevail puts your split, meals, macros, progress and coach in one
+                        place — and keeps them in sync with each other.
+                    </p>
+                </div>
+
+                <div class="feature-grid">
+                    <article class="feature-card reveal">
+                        <div class="feature-icon icon-cyan">
+                            <span class="material-symbols-outlined">neurology</span>
+                        </div>
+                        <h3>Built from your body, not a template</h3>
+                        <p>
+                            A quick quiz maps your physique, goal, schedule, equipment and food preferences into
+                            an 8–16 week plan made for you.
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag"><span class="material-symbols-outlined">person</span>Body-aware</span>
+                            <span class="tag"><span class="material-symbols-outlined">schedule</span>Your week</span>
+                        </div>
+                    </article>
+
+                    <article class="feature-card reveal delay-1">
+                        <div class="feature-icon icon-violet">
+                            <span class="material-symbols-outlined">fitness_center</span>
+                        </div>
+                        <h3>Every rep, one screen</h3>
+                        <p>
+                            Follow demo videos, log sets, reps and weight, and let the built-in rest timer keep
+                            you moving. 350+ exercises to choose from.
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag"><span class="material-symbols-outlined">play_circle</span>Demo videos</span>
+                            <span class="tag"><span class="material-symbols-outlined">timer</span>Rest timer</span>
+                        </div>
+                    </article>
+
+                    <article class="feature-card reveal delay-2">
+                        <div class="feature-icon icon-pink">
+                            <span class="material-symbols-outlined">camera_alt</span>
+                        </div>
+                        <h3>Snap your meal. Know the macros.</h3>
+                        <p>
+                            Point your camera at any plate. AI estimates calories, protein, carbs and fat in
+                            seconds — review and log it before it counts.
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag"><span class="material-symbols-outlined">bolt</span>Seconds</span>
+                            <span class="tag"><span class="material-symbols-outlined">edit</span>Review first</span>
+                        </div>
+                    </article>
+
+                    <article class="feature-card reveal">
+                        <div class="feature-icon icon-green">
+                            <span class="material-symbols-outlined">restaurant</span>
+                        </div>
+                        <h3>Eat how you already eat</h3>
+                        <p>
+                            Vegetarian, eggetarian, vegan, halal, pescatarian or keto. Cheat meals can stay on
+                            the plan — because real life is not a meal-prep container.
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag"><span class="material-symbols-outlined">eco</span>Veg / vegan</span>
+                            <span class="tag"><span class="material-symbols-outlined">verified</span>Halal</span>
+                            <span class="tag"><span class="material-symbols-outlined">local_pizza</span>Cheat meals</span>
+                        </div>
+                    </article>
+
+                    <article class="feature-card reveal delay-1">
+                        <div class="feature-icon icon-amber">
+                            <span class="material-symbols-outlined">monitoring</span>
+                        </div>
+                        <h3>See yourself progress</h3>
+                        <p>
+                            Weight, measurements, progress photos, strength volume, adherence and streaks — one
+                            clear picture of the work you are putting in.
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag"><span class="material-symbols-outlined">photo_camera</span>Progress photos</span>
+                            <span class="tag"><span class="material-symbols-outlined">show_chart</span>Strength charts</span>
+                        </div>
+                    </article>
+
+                    <article class="feature-card reveal delay-2">
+                        <div class="feature-icon icon-blue">
+                            <span class="material-symbols-outlined">forum</span>
+                        </div>
+                        <h3>An AI coach that knows your plan</h3>
+                        <p>
+                            Ask about swaps, soreness, protein targets or cardio. Your coach answers with your
+                            active plan, logs and goals in context.
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag"><span class="material-symbols-outlined">bolt</span>Anytime</span>
+                            <span class="tag"><span class="material-symbols-outlined">sync</span>Plan-aware</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real life split -->
+        <section class="section" id="real-life">
+            <div class="container split-grid">
+                <div class="split-media reveal">
+                    <img class="photo" src="assets/feature_ai_tracking_male.jpg"
+                        alt="Fresh food and a strong physique — the two sides of Prevail's nutrition tracking"
+                        loading="lazy" width="720" height="720">
+                    <div class="media-stat">
+                        <div class="num">
+                            <span class="material-symbols-outlined">trending_up</span>
+                            +53%
+                        </div>
+                        <small>Strength volume</small>
+                    </div>
+                    <div class="media-quote">
+                        <div class="q-label">
+                            <span class="material-symbols-outlined" style="font-size:13px;">format_quote</span>
+                            from inside the app
+                        </div>
+                        <p>“Success starts with self-discipline.”</p>
+                    </div>
+                </div>
+
+                <div class="split-copy reveal delay-1">
+                    <div class="kicker">
+                        <span class="dot"></span>
+                        <span>Built for real life</span>
+                    </div>
+                    <h2>A plan that bends with your life — <span class="grad-text">not the other way around.</span>
+                    </h2>
+                    <p>
+                        Missed a session? Swapped an exercise? Traveling without a gym? Prevail reflows the plan
+                        around your week, so consistency beats perfection.
+                    </p>
+
+                    <ul class="check-list">
+                        <li>
+                            <span class="material-symbols-outlined">check_circle</span>
+                            <span><b>Swap any exercise in seconds</b> with alternatives that hit the same muscles.</span>
+                        </li>
+                        <li>
+                            <span class="material-symbols-outlined">check_circle</span>
+                            <span><b>Train at the gym, at home, or with bodyweight</b> — 12 training styles, your days,
+                                your time.</span>
+                        </li>
+                        <li>
+                            <span class="material-symbols-outlined">check_circle</span>
+                            <span><b>Skip a day without derailing the week.</b> Your schedule recalculates around what
+                                you actually did.</span>
+                        </li>
+                        <li>
+                            <span class="material-symbols-outlined">check_circle</span>
+                            <span><b>Your coach sees the full picture</b> — active plan, recent logs, targets and
+                                preferences.</span>
+                        </li>
+                    </ul>
+
+                    <div class="mini-stats">
+                        <div class="mini-stat">
+                            <span class="n">8–16<em>w</em></span>
+                            <small>Plan length</small>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="n">350<em>+</em></span>
+                            <small>Exercise demos</small>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="n">12</span>
+                            <small>Training styles</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section class="section how" id="how-it-works">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div class="kicker pink">
+                        <span class="dot"></span>
+                        <span>From zero to week one</span>
+                    </div>
+                    <h2>Start with a quiz. <span class="grad-text">Keep going with a plan.</span></h2>
+                    <p>
+                        No blank spreadsheets. No guessing what to do next. Tell Prevail about yourself once,
+                        then follow the plan it builds around you.
+                    </p>
+                </div>
+
+                <div class="steps-grid">
+                    <article class="step-card reveal">
+                        <div class="step-kicker">
+                            <span class="material-symbols-outlined" style="font-size:14px;">looks_one</span>
+                            Step one
+                        </div>
+                        <div class="step-icon">
+                            <span class="material-symbols-outlined">quiz</span>
+                        </div>
+                        <h3>Tell us about you</h3>
+                        <p>
+                            Your goal physique, training access, preferred styles, diet, workout days, session
+                            length and a few body basics. About two minutes, start to finish.
+                        </p>
+                        <div class="step-foot">
+                            <span class="material-symbols-outlined">check_circle</span>
+                            Goal, schedule and food preferences
+                        </div>
+                    </article>
+
+                    <article class="step-card reveal delay-1">
+                        <div class="step-kicker">
+                            <span class="material-symbols-outlined" style="font-size:14px;">looks_two</span>
+                            Step two
+                        </div>
+                        <div class="step-icon">
+                            <span class="material-symbols-outlined">auto_awesome</span>
+                        </div>
+                        <h3>Get your plan</h3>
+                        <p>
+                            AI drafts an 8–16 week workout split and a daily diet with calorie and macro targets.
+                            It is structured, progressive, and built around the days you can actually train.
+                        </p>
+                        <div class="step-foot">
+                            <span class="material-symbols-outlined">check_circle</span>
+                            Workout + diet, in one plan
+                        </div>
+                    </article>
+
+                    <article class="step-card reveal delay-2">
+                        <div class="step-kicker">
+                            <span class="material-symbols-outlined" style="font-size:14px;">looks_3</span>
+                            Step three
+                        </div>
+                        <div class="step-icon">
+                            <span class="material-symbols-outlined">sync</span>
+                        </div>
+                        <h3>Track, scan, adapt</h3>
+                        <p>
+                            Log every set, snap your meals, ask your coach for swaps and watch your progress
+                            build. The plan stays in sync with what you actually do.
+                        </p>
+                        <div class="step-foot">
+                            <span class="material-symbols-outlined">check_circle</span>
+                            Coach, logs and plan stay connected
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- App preview -->
+        <section class="section" id="preview">
+            <div class="container">
+                <div class="gallery-head reveal">
+                    <div>
+                        <div class="kicker">
+                            <span class="dot"></span>
+                            <span>Actual in-app screens</span>
+                        </div>
+                        <h2>See Prevail <span class="grad-text">in action.</span></h2>
+                        <p>Every screen is designed to keep you moving — not menu-diving.</p>
+                    </div>
+                    <div class="gallery-controls">
+                        <button class="arrow-btn" type="button" aria-label="Scroll previews left"
+                            onclick="scrollGallery(-1)">
+                            <span class="material-symbols-outlined">chevron_left</span>
+                        </button>
+                        <button class="arrow-btn" type="button" aria-label="Scroll previews right"
+                            onclick="scrollGallery(1)">
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="carousel" id="galleryTrack" tabindex="0" aria-label="Prevail app screenshots">
+                    <figure class="shot">
+                        <img src="assets/screenshot_1_built_for_your_body.webp"
+                            alt="Prevail home screen built around the user's goal" width="720" height="1280">
+                        <figcaption><span>01 · Your plan</span>Built for your body</figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <img src="assets/screenshot_2_every_rep_one_screen.webp"
+                            alt="Workout tracking with demo video, sets, reps and rest timer"
+                            width="720" height="1280">
+                        <figcaption><span>02 · Workout tracking</span>Every rep, one screen</figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <img src="assets/screenshot_3_snap_your_meal.webp"
+                            alt="AI meal scan estimating calories and macros from a photo" width="720"
+                            height="1280">
+                        <figcaption><span>03 · AI meal scan</span>Snap your meal</figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <img src="assets/screenshot_4_eat_how_you_already_eat.webp"
+                            alt="Diet and macro dashboard with recent meal scans" width="720"
+                            height="1280">
+                        <figcaption><span>04 · Nutrition</span>Eat how you already eat</figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <img src="assets/screenshot_5_gym_home_or_anywhere.webp"
+                            alt="Plan customization screen with 12 training styles" width="720"
+                            height="1280">
+                        <figcaption><span>05 · Training styles</span>Gym, home or anywhere</figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <img src="assets/screenshot_6_see_yourself_progress.webp"
+                            alt="Strength progression, adherence and streak analytics" width="720"
+                            height="1280">
+                        <figcaption><span>06 · Progress</span>See yourself progress</figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <img src="assets/screenshot_7_ask_your_ai_coach.webp"
+                            alt="AI coach answering training and nutrition questions" width="720"
+                            height="1280">
+                        <figcaption><span>07 · AI coach</span>Ask your AI coach</figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <img src="assets/screenshot_8_one_tap_from_home.webp"
+                            alt="Home-screen widget with water, steps, calories and meal scan"
+                            width="720" height="1280">
+                        <figcaption><span>08 · Widgets</span>One tap from home</figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-hint">Drag or scroll to explore · 8 screens</div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section class="section pricing inr" id="pricing">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div class="kicker violet">
+                        <span class="dot"></span>
+                        <span>Early-access pricing</span>
+                    </div>
+                    <h2>One pass. <span class="grad-text">Everything unlocked.</span></h2>
+                    <p>
+                        Every plan includes the full Prevail experience — workouts, diet, meal scan, coach and
+                        tracking. Pick the pace that fits you.
+                    </p>
+                </div>
+
+                <div style="text-align:center;">
+                    <div class="currency-toggle" role="group" aria-label="Choose display currency">
+                        <button class="currency-btn active" type="button" data-currency="inr"
+                            aria-pressed="true">INR ₹</button>
+                        <button class="currency-btn" type="button" data-currency="usd"
+                            aria-pressed="false">USD $</button>
+                    </div>
+                </div>
+
+                <div class="price-grid">
+                    <article class="price-card reveal">
+                        <div class="price-tier">
+                            <span>Weekly starter</span>
+                            <span class="tier-dot"></span>
+                        </div>
+                        <div class="price-main">
+                            <span class="amount inr-only">₹99</span>
+                            <span class="amount usd-only">$2.99</span>
+                            <span class="period">/ week</span>
+                        </div>
+                        <div class="price-alt inr-only">7-day full-access pass</div>
+                        <div class="price-alt usd-only">7-day full-access pass</div>
+                        <span class="price-save">TRY IT OUT</span>
+                        <ul>
+                            <li><span class="material-symbols-outlined">check_circle</span>Full workout + diet plan</li>
+                            <li><span class="material-symbols-outlined">check_circle</span>AI meal scan &amp; macro tracking</li>
+                            <li><span class="material-symbols-outlined">check_circle</span>AI coach, synced to your plan</li>
+                            <li><span class="material-symbols-outlined">check_circle</span>No long commitment</li>
+                        </ul>
+                        <a href="#early-access" class="btn btn-ghost btn-block">Join early access</a>
+                    </article>
+
+                    <article class="price-card popular reveal delay-1">
+                        <div class="price-badge">Most popular</div>
+                        <div class="price-tier violet">
+                            <span>Monthly</span>
+                            <span class="tier-dot"></span>
+                        </div>
+                        <div class="price-main">
+                            <span class="amount inr-only">₹299</span>
+                            <span class="amount usd-only">$9.99</span>
+                            <span class="period">/ month</span>
+                        </div>
+                        <div class="price-alt inr-only">≈ ₹69/week · full access</div>
+                        <div class="price-alt usd-only">≈ $2.30/week · full access</div>
+                        <span class="price-save">BEST FOR MOMENTUM</span>
+                        <ul>
+                            <li><span class="material-symbols-outlined">check_circle</span>Everything in Weekly Starter</li>
+                            <li><span class="material-symbols-outlined">check_circle</span>A full month of plan access</li>
+                            <li><span class="material-symbols-outlined">check_circle</span>Coach, logs and progress in sync</li>
+                            <li><span class="material-symbols-outlined">check_circle</span>Cancel anytime in store settings</li>
+                        </ul>
+                        <a href="#early-access" class="btn btn-primary btn-block">Join early access</a>
+                    </article>
+
+                    <article class="price-card reveal delay-2">
+                        <div class="price-tier pink">
+                            <span>Annual · best value</span>
+                            <span class="tier-dot"></span>
+                        </div>
+                        <div class="price-main">
+                            <span class="amount inr-only">₹999</span>
+                            <span class="amount usd-only">$29.99</span>
+                            <span class="period">/ year</span>
+                        </div>
+                        <div class="price-alt inr-only">≈ ₹83/month · save 72% vs monthly</div>
+                        <div class="price-alt usd-only">≈ $2.50/month · save 75% vs monthly</div>
+                        <span class="price-save">SAVE UP TO 75%</span>
+                        <ul>
+                            <li><span class="material-symbols-outlined">check_circle</span>Everything in Monthly</li>
+                            <li><span class="material-symbols-outlined">check_circle</span>12 months of full access</li>
+                            <li><span class="material-symbols-outlined">check_circle</span>Best value for a full year</li>
+                            <li><span class="material-symbols-outlined">check_circle</span>Cancel anytime in store settings</li>
+                        </ul>
+                        <a href="#early-access" class="btn btn-ghost btn-block">Join early access</a>
+                    </article>
+                </div>
+
+                <p class="price-note">
+                    Early-access pricing shown in INR and USD. Final prices may vary slightly by region, taxes and
+                    the store you buy through (Google Play, App Store or Razorpay). Subscriptions can be cancelled
+                    anytime in your store settings. Referral codes can take ₹100 / $2 off a plan.
+                    <br>Read the <a href="refund.html">refund &amp; cancellation policy</a>.
+                </p>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section faq" id="faq">
+            <div class="container faq-wrap">
+                <div class="section-head reveal">
+                    <div class="kicker pink">
+                        <span class="dot"></span>
+                        <span>Before you start</span>
+                    </div>
+                    <h2>Honest answers. <span class="grad-text">No fine print.</span></h2>
+                </div>
+
+                <div class="faq-list">
+                    <details class="faq-item" open>
+                        <summary>
+                            <span>Is there a free version of Prevail?</span>
+                            <span class="material-symbols-outlined faq-icon">expand_more</span>
+                        </summary>
+                        <div class="faq-body">
+                            <p>
+                                Prevail is a paid app with one free way to explore it: the Weekly Starter pass gives
+                                you 7 days of full plan access. There is no permanent free tier, because AI plan
+                                generation and meal scanning have real compute costs. You can try the full experience
+                                for a week before choosing a longer pass.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span>What happens after the quiz?</span>
+                            <span class="material-symbols-outlined faq-icon">expand_more</span>
+                        </summary>
+                        <div class="faq-body">
+                            <p>
+                                Prevail uses your answers to generate a structured workout split and diet plan with
+                                calorie and macro targets. The plan covers 8–16 weeks depending on your goal and pace,
+                                and it is built around the days, equipment and session length you selected.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span>Do I need a gym to use Prevail?</span>
+                            <span class="material-symbols-outlined faq-icon">expand_more</span>
+                        </summary>
+                        <div class="faq-body">
+                            <p>
+                                No. Choose from 12 training styles including gym, bodybuilding, powerlifting, CrossFit,
+                                calisthenics, yoga, Pilates, home dumbbell, running, swimming and more. Your plan adapts
+                                to the equipment you actually have.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span>Can I swap exercises or change my plan?</span>
+                            <span class="material-symbols-outlined faq-icon">expand_more</span>
+                        </summary>
+                        <div class="faq-body">
+                            <p>
+                                Yes. Swap any exercise for an alternative in seconds, and ask your AI coach for
+                                adjustments when something hurts, your equipment changes or your week gets busy. The
+                                goal is a plan you can follow, not one you have to obey.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span>How accurate is AI meal scanning?</span>
+                            <span class="material-symbols-outlined faq-icon">expand_more</span>
+                        </summary>
+                        <div class="faq-body">
+                            <p>
+                                Meal scanning gives you a fast estimate of calories, protein, carbs and fat from a
+                                photo. AI estimates are not perfect — you can review and adjust portions or items
+                                before logging. Use it as a consistent shortcut, not a lab measurement.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span>Does Prevail sync with my watch or health app?</span>
+                            <span class="material-symbols-outlined faq-icon">expand_more</span>
+                        </summary>
+                        <div class="faq-body">
+                            <p>
+                                With your permission, Prevail reads daily steps and active calories from Google Health
+                                Connect (Android) or Apple Health (iOS) to power your dashboard. Home-screen widgets
+                                give you one-tap access to water, steps, calories and meal scanning.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span>How is my health and personal data handled?</span>
+                            <span class="material-symbols-outlined faq-icon">expand_more</span>
+                        </summary>
+                        <div class="faq-body">
+                            <p>
+                                Your data is stored securely with Supabase. Plan generation, meal estimates and coach
+                                replies are processed through Supabase Edge Functions using Google Gemini. Health data
+                                is never sold or used for advertising, and crash diagnostics are configured with PII
+                                disabled. Read the full <a href="privacy.html">Privacy Policy</a>.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span>How do I cancel or delete my account?</span>
+                            <span class="material-symbols-outlined faq-icon">expand_more</span>
+                        </summary>
+                        <div class="faq-body">
+                            <p>
+                                Store subscriptions can be cancelled anytime in Google Play or the App Store. To delete
+                                your Prevail account, go to Profile → Settings → Delete Account. Deletion is scheduled
+                                with a 30-day grace period: log back in within 30 days and it is automatically
+                                cancelled. Full steps are on the <a href="delete-account.html">account deletion page</a>.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span>When does Prevail launch?</span>
+                            <span class="material-symbols-outlined faq-icon">expand_more</span>
+                        </summary>
+                        <div class="faq-body">
+                            <p>
+                                Prevail is in private beta and preparing for Android and iOS launch. Join the early
+                                access list and we will send your invite as soon as your spot opens up. Need help in the
+                                meantime? <a href="support.html">Contact support</a>.
+                            </p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="final" id="early-access">
+            <div class="container">
+                <div class="final-card reveal">
+                    <div class="final-inner">
+                        <img src="assets/app_icon.png" alt="Prevail app icon">
+                        <div class="kicker" style="margin-bottom:14px;">
+                            <span class="dot"></span>
+                            <span>Your next chapter</span>
+                        </div>
+                        <h2>Your body is the project.<br><span class="grad-text">Prevail is the plan.</span></h2>
+                        <p>
+                            Join the early access list and be first through the door when Prevail lands on Android
+                            and iOS.
+                        </p>
+                        <div class="final-actions">
+                            <a class="btn btn-primary"
+                                href="mailto:lakhtech20@gmail.com?subject=Prevail%20early%20access%20request&body=Hi%20Prevail%20team%2C%0A%0APlease%20add%20me%20to%20the%20early%20access%20list.%0A%0AThanks!">
+                                <span class="material-symbols-outlined">bolt</span>
+                                <span>Join early access</span>
+                            </a>
+                            <a class="btn btn-ghost" href="support.html">
+                                <span class="material-symbols-outlined">mail</span>
+                                <span>Talk to us</span>
+                            </a>
+                        </div>
+                        <div class="store-row">
+                            <span class="store-pill">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M3.609 1.814L13.792 12 3.61 22.186a1.99 1.99 0 0 1-.22-.924V2.738c0-.34.08-.654.22-.924zm11.242 11.243l2.457 2.457-11.45 6.467 8.993-8.924zm0-2.114L5.858 2.02l11.45 6.466-2.457 2.457zm1.472 1.057l3.65 2.062c.983.555.983 1.457 0 2.012l-3.65 2.062-2.179-2.179 2.179-2.157z" />
+                                </svg>
+                                <span>Android</span> Google Play · coming soon
+                            </span>
+                            <span class="store-pill">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M16.365 12.79c-.026-2.463 2.012-3.646 2.103-3.704-1.145-1.674-2.928-1.904-3.562-1.93-1.517-.154-2.96.893-3.73.893-.77 0-1.957-.87-3.217-.847-1.655.024-3.18.962-4.03 2.44-1.718 2.976-.44 7.378 1.234 9.79.818 1.182 1.792 2.51 3.07 2.462 1.234-.05 1.7-.798 3.19-.798 1.49 0 1.908.798 3.214.773 1.328-.024 2.168-1.206 2.98-2.394.94-1.37 1.326-2.695 1.35-2.764-.03-.012-2.59-.993-2.602-3.92zM13.9 5.346c.68-.824 1.138-1.968.013-1.968-.982 0-1.085.956-1.085 1.968 0 1.096.9 2.04 2.05 2.04.05-1.096-.44-2.04-1.08-2.04z" />
+                                </svg>
+                                <span>iOS</span> App Store · coming soon
+                            </span>
+                        </div>
+                        <p style="margin:16px auto 0; color:var(--faint); font-size:11px;">
+                            Private beta · Android &amp; iOS · no spam
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="brand" href="./" aria-label="Prevail home">
+                        <img src="assets/app_icon.png" alt="Prevail app icon">
+                        <span class="brand-word">Pre<span>vail</span></span>
+                    </a>
+                    <p>
+                        AI workout and diet plans built for real bodies, real schedules and real food. Train.
+                        Track. Prevail.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <a href="#features">Why Prevail</a>
+                    <a href="#how-it-works">How it works</a>
+                    <a href="#preview">App preview</a>
+                    <a href="#pricing">Plans &amp; pricing</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="privacy.html">Privacy policy</a>
+                    <a href="terms.html">Terms of service</a>
+                    <a href="refund.html">Refund &amp; cancellation</a>
+                    <a href="delete-account.html">Delete account</a>
+                    <a href="support.html">Support</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <a href="/">LakhCode portfolio</a>
+                    <a href="mailto:lakhtech20@gmail.com">lakhtech20@gmail.com</a>
+                    <a href="https://instagram.com/lakhcodes" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://youtube.com/@lakhcode" target="_blank" rel="noopener">YouTube</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© <span id="year">2026</span> Prevail by <a href="/">LakhCode</a>. All rights reserved.</span>
+                <span class="footer-mono">NOT MEDICAL ADVICE · BUILT WITH CARE</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky mobile CTA -->
+    <div class="mobile-cta">
+        <div class="mc-brand">
+            <img src="assets/app_icon.png" alt="">
+            <div>
+                <div class="mc-title">Prevail</div>
+                <div class="mc-sub">Early access · Android &amp; iOS</div>
+            </div>
+        </div>
+        <a class="btn btn-primary" href="#early-access">Join</a>
+    </div>
+
+    <script src="assets/site.js"></script>
+    <script>
+        /* Fallback for the drawer if site.js fails to load */
+        (function () {
+            var b = document.getElementById('navBurger');
+            var d = document.getElementById('drawer');
+            if (!b || !d || b.dataset.bound) return;
+            b.dataset.bound = '1';
+            if (typeof window.joinWaitlist === 'function') return;
+            b.addEventListener('click', function () {
+                var open = d.classList.toggle('open');
+                b.classList.toggle('active', open);
+                b.setAttribute('aria-expanded', open ? 'true' : 'false');
+                document.body.style.overflow = open ? 'hidden' : '';
+            });
+            d.querySelectorAll('a').forEach(function (a) {
+                a.addEventListener('click', function () {
+                    d.classList.remove('open');
+                    b.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>
