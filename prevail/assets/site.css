@@ -629,6 +629,14 @@ h2 {
     flex-shrink: 0;
 }
 
+.hero-actions {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
 .form-note {
     margin-top: 10px;
     max-width: 520px;
@@ -1975,6 +1983,20 @@ body.lightbox-open {
     text-transform: uppercase;
 }
 
+.store-pill-live {
+    color: #fff;
+    border-color: rgba(16, 185, 129, 0.32);
+    background: rgba(16, 185, 129, 0.08);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.store-pill-live:hover {
+    border-color: rgba(16, 185, 129, 0.6);
+    background: rgba(16, 185, 129, 0.14);
+    transform: translateY(-1px);
+}
+
 /* ---------- Footer ---------- */
 .footer {
     padding: 46px 0 40px;
@@ -2223,6 +2245,10 @@ body.lightbox-open {
         margin-right: auto;
     }
 
+    .hero-actions {
+        justify-content: center;
+    }
+
     .form-note {
         margin-left: auto;
         margin-right: auto;
@@ -2363,6 +2389,13 @@ body.lightbox-open {
     .waitlist input {
         padding: 11px 12px;
         text-align: center;
+    }
+
+    .hero-actions {
+        margin-top: 22px;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
     }
 
     .hero-trust {

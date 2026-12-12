@@ -46,34 +46,6 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    /* Waitlist → opens a pre-filled email */
-    var form = document.getElementById('waitlistForm');
-    var note = document.getElementById('formNote');
-
-    window.joinWaitlist = function (event) {
-        event.preventDefault();
-        var input = document.getElementById('waitlistEmail');
-        var email = input ? input.value.trim() : '';
-        if (!email) return false;
-
-        var subject = encodeURIComponent('Prevail early access request');
-        var bodyText = encodeURIComponent(
-            'Hi Prevail team,\n\nPlease add me to the early access list.\n\nEmail: ' + email +
-            '\n\nThanks!'
-        );
-        window.location.href = 'mailto:lakhtech20@gmail.com?subject=' + subject + '&body=' + bodyText;
-
-        if (note) {
-            note.textContent = 'Opening your email app — hit send and you are on the list.';
-            note.classList.add('ok');
-        }
-        return false;
-    };
-
-    if (form) {
-        form.addEventListener('submit', window.joinWaitlist);
-    }
-
     /* Currency toggle — default by region, remember manual choice */
     var pricing = document.getElementById('pricing');
     var currencyButtons = document.querySelectorAll('.currency-btn');
