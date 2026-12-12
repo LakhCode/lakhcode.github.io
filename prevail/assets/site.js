@@ -46,7 +46,7 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    /* Currency toggle — default by region, remember manual choice */
+    /* Currency toggle — commented out (USD only)
     var pricing = document.getElementById('pricing');
     var currencyButtons = document.querySelectorAll('.currency-btn');
 
@@ -60,7 +60,7 @@
             btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
         if (persist) {
-            try { localStorage.setItem('prevail-currency', currency); } catch (e) { /* noop */ }
+            try { localStorage.setItem('prevail-currency', currency); } catch (e) { }
         }
     }
 
@@ -72,14 +72,14 @@
         });
 
         var savedCurrency = null;
-        try { savedCurrency = localStorage.getItem('prevail-currency'); } catch (e) { /* noop */ }
+        try { savedCurrency = localStorage.getItem('prevail-currency'); } catch (e) { }
 
         if (savedCurrency !== 'inr' && savedCurrency !== 'usd') {
             var india = false;
             try {
                 var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
                 india = tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta';
-            } catch (e) { /* noop */ }
+            } catch (e) { }
             if (!india) {
                 india = /^en-IN\b/i.test(navigator.language || '') ||
                     /^hi\b/i.test(navigator.language || '');
@@ -88,6 +88,7 @@
         }
         setCurrency(savedCurrency, false);
     }
+    */
 
     /* Screenshot lightbox */
     var lightbox = document.getElementById('lightbox');
