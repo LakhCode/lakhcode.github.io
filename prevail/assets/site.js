@@ -8,6 +8,7 @@
     var burger = document.getElementById('navBurger');
     var drawer = document.getElementById('drawer');
     var body = document.body;
+    var mobileCta = document.querySelector('.mobile-cta');
 
     function closeDrawer() {
         if (!drawer || !burger) return;
@@ -37,9 +38,10 @@
         if (e.key === 'Escape') closeDrawer();
     });
 
-    /* Nav elevation on scroll */
+    /* Nav elevation + sticky CTA visibility on scroll */
     function onScroll() {
         if (nav) nav.classList.toggle('scrolled', window.scrollY > 18);
+        if (mobileCta) mobileCta.classList.toggle('show', window.scrollY > 420);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -72,63 +74,117 @@
         form.addEventListener('submit', window.joinWaitlist);
     }
 
-    /* Currency toggle */
+    /* Currency toggle — default by region, remember manual choice */
     var pricing = document.getElementById('pricing');
-    document.querySelectorAll('.currency-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var currency = btn.getAttribute('data-currency') || 'inr';
-            document.querySelectorAll('.currency-btn').forEach(function (b) {
-                var active = b === btn;
-                b.classList.toggle('active', active);
-                b.setAttribute('aria-pressed', active ? 'true' : 'false');
-            });
-            if (pricing) {
-                pricing.classList.remove('inr', 'usd');
-                pricing.classList.add(currency);
-            }
-        });
-    });
+    var currencyButtons = document.querySelectorAll('.currency-btn');
 
-    /* Gallery arrows + drag to scroll */
-    var track = document.getElementById('galleryTrack');
-    window.scrollGallery = function (dir) {
-        if (!track) return;
-        var amount = Math.max(240, Math.floor(track.clientWidth * 0.55));
-        track.scrollBy({ left: dir * amount, behavior: 'smooth' });
-    };
-
-    if (track) {
-        var isDown = false;
-        var startX = 0;
-        var startScroll = 0;
-
-        track.addEventListener('pointerdown', function (e) {
-            if (e.pointerType === 'mouse' && e.button !== 0) return;
-            isDown = true;
-            startX = e.clientX;
-            startScroll = track.scrollLeft;
-            track.classList.add('dragging');
-            track.setPointerCapture(e.pointerId);
+    function setCurrency(currency, persist) {
+        if (!pricing) return;
+        pricing.classList.toggle('inr', currency === 'inr');
+        pricing.classList.toggle('usd', currency === 'usd');
+        currencyButtons.forEach(function (btn) {
+            var active = btn.getAttribute('data-currency') === currency;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
-        track.addEventListener('pointermove', function (e) {
-            if (!isDown) return;
-            var delta = e.clientX - startX;
-            if (Math.abs(delta) > 4) {
-                track.scrollLeft = startScroll - delta;
-            }
-        });
-        function endDrag(e) {
-            if (!isDown) return;
-            isDown = false;
-            track.classList.remove('dragging');
-            try { track.releasePointerCapture(e.pointerId); } catch (err) { /* noop */ }
+        if (persist) {
+            try { localStorage.setItem('prevail-currency', currency); } catch (e) { /* noop */ }
         }
-        track.addEventListener('pointerup', endDrag);
-        track.addEventListener('pointercancel', endDrag);
-        track.addEventListener('pointerleave', function (e) {
-            if (isDown) endDrag(e);
+    }
+
+    if (currencyButtons.length) {
+        currencyButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                setCurrency(btn.getAttribute('data-currency') || 'inr', true);
+            });
+        });
+
+        var savedCurrency = null;
+        try { savedCurrency = localStorage.getItem('prevail-currency'); } catch (e) { /* noop */ }
+
+        if (savedCurrency !== 'inr' && savedCurrency !== 'usd') {
+            var india = false;
+            try {
+                var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+                india = tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta';
+            } catch (e) { /* noop */ }
+            if (!india) {
+                india = /^en-IN\b/i.test(navigator.language || '') ||
+                    /^hi\b/i.test(navigator.language || '');
+            }
+            savedCurrency = india ? 'inr' : 'usd';
+        }
+        setCurrency(savedCurrency, false);
+    }
+
+    /* Screenshot lightbox */
+    var lightbox = document.getElementById('lightbox');
+    var lightboxImg = document.getElementById('lightboxImg');
+    var lightboxKicker = document.getElementById('lightboxKicker');
+    var lightboxTitle = document.getElementById('lightboxTitle');
+    var lightboxCount = document.getElementById('lightboxCount');
+    var shotLinks = Array.prototype.slice.call(document.querySelectorAll('.shot-link[data-full]'));
+    var lightboxIndex = 0;
+
+    function showShot(index) {
+        if (!lightbox || !shotLinks.length) return;
+        lightboxIndex = (index + shotLinks.length) % shotLinks.length;
+        var link = shotLinks[lightboxIndex];
+        var img = link.querySelector('img');
+        if (lightboxImg) {
+            lightboxImg.src = link.getAttribute('data-full') || link.getAttribute('href');
+            lightboxImg.alt = img ? img.getAttribute('alt') || '' : '';
+        }
+        if (lightboxKicker) lightboxKicker.textContent = link.getAttribute('data-kicker') || '';
+        if (lightboxTitle) lightboxTitle.textContent = link.getAttribute('data-title') || '';
+        if (lightboxCount) lightboxCount.textContent = (lightboxIndex + 1) + ' / ' + shotLinks.length;
+    }
+
+    function openLightbox(index) {
+        if (!lightbox || typeof lightbox.showModal !== 'function') return false;
+        showShot(index);
+        if (!lightbox.open) lightbox.showModal();
+        body.classList.add('lightbox-open');
+        return true;
+    }
+
+    function closeLightbox() {
+        if (!lightbox || !lightbox.open) return;
+        lightbox.close();
+    }
+
+    if (lightbox) {
+        lightbox.addEventListener('close', function () {
+            body.classList.remove('lightbox-open');
+        });
+
+        lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        var closeBtn = lightbox.querySelector('[data-lightbox-close]');
+        var prevBtn = lightbox.querySelector('[data-lightbox-prev]');
+        var nextBtn = lightbox.querySelector('[data-lightbox-next]');
+        if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+        if (prevBtn) prevBtn.addEventListener('click', function () { showShot(lightboxIndex - 1); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { showShot(lightboxIndex + 1); });
+
+        lightbox.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                showShot(lightboxIndex - 1);
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                showShot(lightboxIndex + 1);
+            }
         });
     }
+
+    shotLinks.forEach(function (link, index) {
+        link.addEventListener('click', function (e) {
+            if (openLightbox(index)) e.preventDefault();
+        });
+    });
 
     /* Reveal on scroll */
     var revealEls = document.querySelectorAll('.reveal');
@@ -140,7 +196,7 @@
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
         revealEls.forEach(function (el) { observer.observe(el); });
     } else {
         revealEls.forEach(function (el) { el.classList.add('in'); });

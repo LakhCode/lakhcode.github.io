@@ -57,9 +57,12 @@
             "url": "https://lakhcode.github.io/"
         },
         "offers": [
-            { "@type": "Offer", "name": "Weekly Starter", "price": "2.99", "priceCurrency": "USD" },
-            { "@type": "Offer", "name": "Monthly", "price": "9.99", "priceCurrency": "USD" },
-            { "@type": "Offer", "name": "Annual", "price": "29.99", "priceCurrency": "USD" }
+            { "@type": "Offer", "name": "Weekly Starter Pass", "price": "99", "priceCurrency": "INR", "eligibleRegion": { "@type": "Country", "name": "IN" } },
+            { "@type": "Offer", "name": "Monthly Plan", "price": "299", "priceCurrency": "INR", "eligibleRegion": { "@type": "Country", "name": "IN" } },
+            { "@type": "Offer", "name": "Annual Transformation", "price": "999", "priceCurrency": "INR", "eligibleRegion": { "@type": "Country", "name": "IN" } },
+            { "@type": "Offer", "name": "Weekly Starter Pass", "price": "2.99", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "Monthly Plan", "price": "9.99", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "Annual Transformation", "price": "29.99", "priceCurrency": "USD" }
         ]
     }
     </script>
@@ -535,72 +538,151 @@
                             <span>Actual in-app screens</span>
                         </div>
                         <h2>See Prevail <span class="grad-text">in action.</span></h2>
-                        <p>Every screen is designed to keep you moving — not menu-diving.</p>
+                        <p>All eight Play Store screens, together — tap any one to view it full size.</p>
                     </div>
-                    <div class="gallery-controls">
-                        <button class="arrow-btn" type="button" aria-label="Scroll previews left"
-                            onclick="scrollGallery(-1)">
-                            <span class="material-symbols-outlined">chevron_left</span>
-                        </button>
-                        <button class="arrow-btn" type="button" aria-label="Scroll previews right"
-                            onclick="scrollGallery(1)">
-                            <span class="material-symbols-outlined">chevron_right</span>
-                        </button>
-                    </div>
+                    <div class="gallery-count"><b>8</b> screens · tap to enlarge</div>
                 </div>
 
-                <div class="carousel" id="galleryTrack" tabindex="0" aria-label="Prevail app screenshots">
+                <div class="gallery-grid reveal" id="galleryGrid" aria-label="Prevail app screenshots">
                     <figure class="shot">
-                        <img src="assets/screenshot_1_built_for_your_body.webp"
-                            alt="Prevail home screen built around the user's goal" width="720" height="1280">
+                        <a class="shot-link" href="assets/screenshot_1_built_for_your_body.webp"
+                            data-full="assets/screenshot_1_built_for_your_body.webp"
+                            data-kicker="01 · Your plan" data-title="Built for your body"
+                            aria-label="View full-size screenshot: Built for your body">
+                            <img src="assets/screenshot_1_built_for_your_body.webp"
+                                alt="Prevail home screen built around the user's goal" width="720" height="1280">
+                            <span class="shot-zoom" aria-hidden="true">
+                                <span class="material-symbols-outlined">zoom_in</span>
+                            </span>
+                        </a>
                         <figcaption><span>01 · Your plan</span>Built for your body</figcaption>
                     </figure>
                     <figure class="shot">
-                        <img src="assets/screenshot_2_every_rep_one_screen.webp"
-                            alt="Workout tracking with demo video, sets, reps and rest timer"
-                            width="720" height="1280">
+                        <a class="shot-link" href="assets/screenshot_2_every_rep_one_screen.webp"
+                            data-full="assets/screenshot_2_every_rep_one_screen.webp"
+                            data-kicker="02 · Workout tracking" data-title="Every rep, one screen"
+                            aria-label="View full-size screenshot: Every rep, one screen">
+                            <img src="assets/screenshot_2_every_rep_one_screen.webp"
+                                alt="Workout tracking with demo video, sets, reps and rest timer" width="720"
+                                height="1280">
+                            <span class="shot-zoom" aria-hidden="true">
+                                <span class="material-symbols-outlined">zoom_in</span>
+                            </span>
+                        </a>
                         <figcaption><span>02 · Workout tracking</span>Every rep, one screen</figcaption>
                     </figure>
                     <figure class="shot">
-                        <img src="assets/screenshot_3_snap_your_meal.webp"
-                            alt="AI meal scan estimating calories and macros from a photo" width="720"
-                            height="1280">
+                        <a class="shot-link" href="assets/screenshot_3_snap_your_meal.webp"
+                            data-full="assets/screenshot_3_snap_your_meal.webp"
+                            data-kicker="03 · AI meal scan" data-title="Snap your meal"
+                            aria-label="View full-size screenshot: Snap your meal">
+                            <img src="assets/screenshot_3_snap_your_meal.webp"
+                                alt="AI meal scan estimating calories and macros from a photo" width="720"
+                                height="1280">
+                            <span class="shot-zoom" aria-hidden="true">
+                                <span class="material-symbols-outlined">zoom_in</span>
+                            </span>
+                        </a>
                         <figcaption><span>03 · AI meal scan</span>Snap your meal</figcaption>
                     </figure>
                     <figure class="shot">
-                        <img src="assets/screenshot_4_eat_how_you_already_eat.webp"
-                            alt="Diet and macro dashboard with recent meal scans" width="720"
-                            height="1280">
+                        <a class="shot-link" href="assets/screenshot_4_eat_how_you_already_eat.webp"
+                            data-full="assets/screenshot_4_eat_how_you_already_eat.webp"
+                            data-kicker="04 · Nutrition" data-title="Eat how you already eat"
+                            aria-label="View full-size screenshot: Eat how you already eat">
+                            <img src="assets/screenshot_4_eat_how_you_already_eat.webp"
+                                alt="Diet and macro dashboard with recent meal scans" width="720" height="1280">
+                            <span class="shot-zoom" aria-hidden="true">
+                                <span class="material-symbols-outlined">zoom_in</span>
+                            </span>
+                        </a>
                         <figcaption><span>04 · Nutrition</span>Eat how you already eat</figcaption>
                     </figure>
                     <figure class="shot">
-                        <img src="assets/screenshot_5_gym_home_or_anywhere.webp"
-                            alt="Plan customization screen with 12 training styles" width="720"
-                            height="1280">
+                        <a class="shot-link" href="assets/screenshot_5_gym_home_or_anywhere.webp"
+                            data-full="assets/screenshot_5_gym_home_or_anywhere.webp"
+                            data-kicker="05 · Training styles" data-title="Gym, home or anywhere"
+                            aria-label="View full-size screenshot: Gym, home or anywhere">
+                            <img src="assets/screenshot_5_gym_home_or_anywhere.webp"
+                                alt="Plan customization screen with 12 training styles" width="720" height="1280">
+                            <span class="shot-zoom" aria-hidden="true">
+                                <span class="material-symbols-outlined">zoom_in</span>
+                            </span>
+                        </a>
                         <figcaption><span>05 · Training styles</span>Gym, home or anywhere</figcaption>
                     </figure>
                     <figure class="shot">
-                        <img src="assets/screenshot_6_see_yourself_progress.webp"
-                            alt="Strength progression, adherence and streak analytics" width="720"
-                            height="1280">
+                        <a class="shot-link" href="assets/screenshot_6_see_yourself_progress.webp"
+                            data-full="assets/screenshot_6_see_yourself_progress.webp"
+                            data-kicker="06 · Progress" data-title="See yourself progress"
+                            aria-label="View full-size screenshot: See yourself progress">
+                            <img src="assets/screenshot_6_see_yourself_progress.webp"
+                                alt="Strength progression, adherence and streak analytics" width="720"
+                                height="1280">
+                            <span class="shot-zoom" aria-hidden="true">
+                                <span class="material-symbols-outlined">zoom_in</span>
+                            </span>
+                        </a>
                         <figcaption><span>06 · Progress</span>See yourself progress</figcaption>
                     </figure>
                     <figure class="shot">
-                        <img src="assets/screenshot_7_ask_your_ai_coach.webp"
-                            alt="AI coach answering training and nutrition questions" width="720"
-                            height="1280">
+                        <a class="shot-link" href="assets/screenshot_7_ask_your_ai_coach.webp"
+                            data-full="assets/screenshot_7_ask_your_ai_coach.webp"
+                            data-kicker="07 · AI coach" data-title="Ask your AI coach"
+                            aria-label="View full-size screenshot: Ask your AI coach">
+                            <img src="assets/screenshot_7_ask_your_ai_coach.webp"
+                                alt="AI coach answering training and nutrition questions" width="720"
+                                height="1280">
+                            <span class="shot-zoom" aria-hidden="true">
+                                <span class="material-symbols-outlined">zoom_in</span>
+                            </span>
+                        </a>
                         <figcaption><span>07 · AI coach</span>Ask your AI coach</figcaption>
                     </figure>
                     <figure class="shot">
-                        <img src="assets/screenshot_8_one_tap_from_home.webp"
-                            alt="Home-screen widget with water, steps, calories and meal scan"
-                            width="720" height="1280">
+                        <a class="shot-link" href="assets/screenshot_8_one_tap_from_home.webp"
+                            data-full="assets/screenshot_8_one_tap_from_home.webp"
+                            data-kicker="08 · Widgets" data-title="One tap from home"
+                            aria-label="View full-size screenshot: One tap from home">
+                            <img src="assets/screenshot_8_one_tap_from_home.webp"
+                                alt="Home-screen widget with water, steps, calories and meal scan" width="720"
+                                height="1280">
+                            <span class="shot-zoom" aria-hidden="true">
+                                <span class="material-symbols-outlined">zoom_in</span>
+                            </span>
+                        </a>
                         <figcaption><span>08 · Widgets</span>One tap from home</figcaption>
                     </figure>
                 </div>
-                <div class="gallery-hint">Drag or scroll to explore · 8 screens</div>
+                <p class="gallery-hint">Tap any screen to view the full Play Store artwork</p>
             </div>
         </section>
+
+        <!-- Screenshot lightbox -->
+        <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxTitle">
+            <div class="lightbox-inner">
+                <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close screenshot viewer">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+                <button class="lightbox-nav lightbox-prev" type="button" data-lightbox-prev
+                    aria-label="Previous screenshot">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </button>
+                <figure class="lightbox-figure">
+                    <img id="lightboxImg" src="assets/screenshot_1_built_for_your_body.webp" alt=""
+                        width="720" height="1280">
+                    <figcaption>
+                        <span class="lightbox-kicker" id="lightboxKicker">01 · Your plan</span>
+                        <span class="lightbox-title" id="lightboxTitle">Built for your body</span>
+                        <span class="lightbox-count" id="lightboxCount">1 / 8</span>
+                    </figcaption>
+                </figure>
+                <button class="lightbox-nav lightbox-next" type="button" data-lightbox-next
+                    aria-label="Next screenshot">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </button>
+            </div>
+        </dialog>
 
         <!-- Pricing -->
         <section class="section pricing inr" id="pricing">
@@ -629,76 +711,74 @@
                 <div class="price-grid">
                     <article class="price-card reveal">
                         <div class="price-tier">
-                            <span>Weekly starter</span>
+                            <span>Weekly Starter Pass</span>
                             <span class="tier-dot"></span>
                         </div>
                         <div class="price-main">
                             <span class="amount inr-only">₹99</span>
                             <span class="amount usd-only">$2.99</span>
-                            <span class="period">/ week</span>
+                            <span class="period">/ wk</span>
                         </div>
-                        <div class="price-alt inr-only">7-day full-access pass</div>
-                        <div class="price-alt usd-only">7-day full-access pass</div>
+                        <div class="price-alt">7-Day Trial Pass · Full Plan Access</div>
                         <span class="price-save">TRY IT OUT</span>
                         <ul>
                             <li><span class="material-symbols-outlined">check_circle</span>Full workout + diet plan</li>
                             <li><span class="material-symbols-outlined">check_circle</span>AI meal scan &amp; macro tracking</li>
                             <li><span class="material-symbols-outlined">check_circle</span>AI coach, synced to your plan</li>
-                            <li><span class="material-symbols-outlined">check_circle</span>No long commitment</li>
+                            <li><span class="material-symbols-outlined">check_circle</span>Billed weekly · cancel anytime</li>
                         </ul>
                         <a href="#early-access" class="btn btn-ghost btn-block">Join early access</a>
                     </article>
 
                     <article class="price-card popular reveal delay-1">
-                        <div class="price-badge">Most popular</div>
+                        <div class="price-badge">Popular</div>
                         <div class="price-tier violet">
-                            <span>Monthly</span>
+                            <span>Monthly Plan</span>
                             <span class="tier-dot"></span>
                         </div>
                         <div class="price-main">
                             <span class="amount inr-only">₹299</span>
                             <span class="amount usd-only">$9.99</span>
-                            <span class="period">/ month</span>
+                            <span class="period">/ mo</span>
                         </div>
-                        <div class="price-alt inr-only">≈ ₹69/week · full access</div>
-                        <div class="price-alt usd-only">≈ $2.30/week · full access</div>
+                        <div class="price-alt">Full Workout + Diet + AI Tracking</div>
                         <span class="price-save">BEST FOR MOMENTUM</span>
                         <ul>
                             <li><span class="material-symbols-outlined">check_circle</span>Everything in Weekly Starter</li>
                             <li><span class="material-symbols-outlined">check_circle</span>A full month of plan access</li>
                             <li><span class="material-symbols-outlined">check_circle</span>Coach, logs and progress in sync</li>
-                            <li><span class="material-symbols-outlined">check_circle</span>Cancel anytime in store settings</li>
+                            <li><span class="material-symbols-outlined">check_circle</span>Billed monthly · cancel anytime</li>
                         </ul>
                         <a href="#early-access" class="btn btn-primary btn-block">Join early access</a>
                     </article>
 
                     <article class="price-card reveal delay-2">
                         <div class="price-tier pink">
-                            <span>Annual · best value</span>
+                            <span>Annual Transformation</span>
                             <span class="tier-dot"></span>
                         </div>
                         <div class="price-main">
                             <span class="amount inr-only">₹999</span>
                             <span class="amount usd-only">$29.99</span>
-                            <span class="period">/ year</span>
+                            <span class="period">/ yr</span>
                         </div>
-                        <div class="price-alt inr-only">≈ ₹83/month · save 72% vs monthly</div>
-                        <div class="price-alt usd-only">≈ $2.50/month · save 75% vs monthly</div>
-                        <span class="price-save">SAVE UP TO 75%</span>
+                        <div class="price-alt inr-only">Just ₹83/mo · Full 12-Month Access</div>
+                        <div class="price-alt usd-only">Just $2.49/mo · Full 12-Month Access</div>
+                        <span class="price-save">Best value · Save 72%</span>
                         <ul>
                             <li><span class="material-symbols-outlined">check_circle</span>Everything in Monthly</li>
                             <li><span class="material-symbols-outlined">check_circle</span>12 months of full access</li>
-                            <li><span class="material-symbols-outlined">check_circle</span>Best value for a full year</li>
-                            <li><span class="material-symbols-outlined">check_circle</span>Cancel anytime in store settings</li>
+                            <li><span class="material-symbols-outlined">check_circle</span>Lowest effective monthly price</li>
+                            <li><span class="material-symbols-outlined">check_circle</span>Billed once a year · cancel anytime</li>
                         </ul>
                         <a href="#early-access" class="btn btn-ghost btn-block">Join early access</a>
                     </article>
                 </div>
 
                 <p class="price-note">
-                    Early-access pricing shown in INR and USD. Final prices may vary slightly by region, taxes and
-                    the store you buy through (Google Play, App Store or Razorpay). Subscriptions can be cancelled
-                    anytime in your store settings. Referral codes can take ₹100 / $2 off a plan.
+                    Prices shown in INR and USD. Store prices may vary by region, taxes and the store you buy
+                    through (Google Play, App Store or Razorpay). Subscriptions renew automatically unless cancelled
+                    in your store settings. Referral codes can take ₹100 / $2 off a plan.
                     <br>Read the <a href="refund.html">refund &amp; cancellation policy</a>.
                 </p>
             </div>
