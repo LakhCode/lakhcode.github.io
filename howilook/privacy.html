@@ -92,14 +92,15 @@
                 or manual account creation.</li>
             <li><strong>Photos & Visual Data:</strong> Selfies and outfit photos captured through your device camera or
                 uploaded from your photo library.</li>
-            <li><strong>Aesthetic & Style Preferences:</strong> Style goals, aesthetic choices, and physical dimensions
-                (height, weight, body type) that you voluntarily supply to personalize styling accuracy.</li>
+            <li><strong>Aesthetic & Style Preferences:</strong> Face goals, style preferences, gender, device timezone
+                (used for local-day quota resets and 08:30 / 17:30 outfit reminders), and optional physical dimensions
+                (height, weight, body type) that you supply to personalize styling accuracy.</li>
             <li><strong>Transaction Records:</strong> Payment IDs and plan tiers processed via secure payment providers
                 (we do not store raw credit card numbers or banking passwords).</li>
         </ul>
 
         <h2>2. How We Process Photos</h2>
-        <p>Face and outfit scans are separate requests. When you request a scan:</p>
+        <p>Face and Outfit scans are separate requests. Unsubscribed Face Scan previews remain strictly on your device and are neither uploaded nor sent to AI providers unless you activate a plan. When you request a live scan:</p>
         <ul>
             <li>Your selected photo is uploaded to Supabase storage and sent through our backend to Google Cloud Vertex
                 AI for processing over HTTPS. Processing may occur outside your country; the current Vertex
